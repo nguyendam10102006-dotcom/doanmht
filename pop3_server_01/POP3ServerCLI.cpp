@@ -8,30 +8,24 @@ POP3ServerCLI::POP3ServerCLI(POP3Server* srv) : CmdLineInterface(), server(srv) 
     initCmd();     // thu vien khong tu goi initCmd trong constructor
 }
 
-// Dang ky lenh: ten Viet khong dau + ten tieng Anh. "quit" la lenh co san cua thu vien.
+// Dang ky lenh tieng Anh. "quit" la lenh co san cua thu vien.
 void POP3ServerCLI::initCmd() {
-    addCmd("batdau", CLI_CAST(&POP3ServerCLI::doStart));
     addCmd("start", CLI_CAST(&POP3ServerCLI::doStart));
-    addCmd("dung", CLI_CAST(&POP3ServerCLI::doStop));
     addCmd("stop", CLI_CAST(&POP3ServerCLI::doStop));
-    addCmd("khoidonglai", CLI_CAST(&POP3ServerCLI::doRestart));
     addCmd("restart", CLI_CAST(&POP3ServerCLI::doRestart));
-    addCmd("trangthai", CLI_CAST(&POP3ServerCLI::doStatus));
     addCmd("status", CLI_CAST(&POP3ServerCLI::doStatus));
-    addCmd("trogiup", CLI_CAST(&POP3ServerCLI::doHelp));
     addCmd("help", CLI_CAST(&POP3ServerCLI::doHelp));
-    addCmd("thoat", CLI_CAST(&POP3ServerCLI::doExit));
     addCmd("exit", CLI_CAST(&POP3ServerCLI::doExit));
 }
 
 void POP3ServerCLI::doHelp(string[], int) {
     std::cout << "Các lệnh:\n"
-              << "  batdau       - khởi động server          (start)\n"
-              << "  dung         - dừng server               (stop)\n"
-              << "  khoidonglai  - dừng rồi chạy lại, nạp lại cấu hình (restart)\n"
-              << "  trangthai    - xem trạng thái server     (status)\n"
-              << "  trogiup      - xem danh sách lệnh        (help)\n"
-              << "  thoat        - dừng server và thoát      (exit, quit)\n";
+              << "  start    - khởi động server\n"
+              << "  stop     - dừng server\n"
+              << "  restart  - dừng rồi chạy lại, nạp lại cấu hình\n"
+              << "  status   - xem trạng thái server\n"
+              << "  help     - xem danh sách lệnh\n"
+              << "  exit     - dừng server và thoát (hoặc quit)\n";
 }
 
 void POP3ServerCLI::doStart(string[], int) {
